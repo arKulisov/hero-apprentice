@@ -32,6 +32,7 @@ body {
     background: var(--black);
     color: var(--white);
     font-family: var(--serif), Georgia, serif;
+    font-size: 1.05rem;
     overflow-x: hidden;
 }
 
@@ -47,6 +48,29 @@ textarea {
 
 button {
     color: inherit;
+    border: 1px solid var(--purple);
+    box-shadow: 0px 0px 200px 1px var(--purple-bright);
+    background: none;
+    color: var(--purple-bright);
+    display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 14px 17px;
+  margin-top: 22px;
+  text-decoration: none;
+  font: 10px var(--sans);
+  letter-spacing: .13em;
+  cursor: pointer;
+  transition: 0.3s ease-in-out
+}
+button:hover {
+    transform: translateY(-5px)
+}
+
+section {
+	padding: 6rem max(1rem,calc(50% - 550px));
+	position: relative;
 }
 
 ::selection {
@@ -78,8 +102,8 @@ button {
 
 .hero {
     min-height: 790px;
-    height: min(100svh, 960px);
-    max-height: 980px;
+    /* height: min(100svh, 960px);
+    max-height: 980px; */
     position: relative;
     display: grid;
     grid-template-columns: minmax(170px, 1fr) auto minmax(170px, 1fr);
@@ -206,21 +230,21 @@ button {
     border: none;
     border-radius: 50%;
     transform: translate(-50%, -50%);
-    background: var(--purple-bright);
+    background: #e8a8ff;
     box-shadow: 0 0 7px 3px #c84cff, 0 0 19px 7px rgba(186, 47, 255, .55);
     cursor: pointer;
     animation: heartbeat 1.8s ease-in-out infinite;
 }
-
-.hotspot::before {
+/* 
+/* .hotspot::before {
     content: "";
     position: absolute;
     inset: -5px;
-    border: 1px solid rgba(255, 255, 255, 0.8);
+    /* border: 1px solid rgba(255, 255, 255, 0.8);
     border-radius: 50%;
     animation: ripple 1.8s ease-out infinite;
     pointer-events: none;
-}
+} */ 
 
 
 @keyframes heartbeat {
@@ -246,7 +270,7 @@ button {
     }
 }
 
-@keyframes ripple {
+/* @keyframes ripple {
 
     0%,
     45%,
@@ -259,7 +283,7 @@ button {
         transform: scale(1.5);
         opacity: 0;
     }
-}
+} */
 
 .group-music .hotspot::before, .group-music .hotspot {
     animation-delay: 0s;
@@ -387,4 +411,14 @@ button {
     .callout {
         transition: none;
     }
+}
+
+.hero-apprentice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-apprentice p {
+    text-align: center;
 }
