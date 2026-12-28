@@ -8,3 +8,16 @@ const observer = new IntersectionObserver((entries) => entries.forEach(entry => 
 document.querySelectorAll('.reveal').forEach(el => {
     observer.observe(el);
 });
+
+
+// const curtains = document.querySelector('.intro-curtains');
+// const introTitle = document.querySelector('.intro-title p');
+// window.addEventListener('load', () => {
+//     setTimeout(() => {
+//         curtains.addEventListener('transitionend', () => {
+//             introTitle.classList.add('moved');
+//         }, { once: true });
+
+//         curtains.classList.add('open');
+//     }, 1500);
+// });

@@ -59,7 +59,7 @@ button {
   padding: 14px 17px;
   margin-top: 22px;
   text-decoration: none;
-  font: 10px var(--sans);
+  font: 16px var(--sans);
   letter-spacing: .13em;
   cursor: pointer;
   transition: 0.3s ease-in-out
@@ -83,6 +83,11 @@ section {
     transition: opacity 1s ease, transform .8s ease;
 }
 
+/* .hero .reveal {
+    transition: opacity 1s ease, transform 1s ease;
+    transition-delay: 5.0s;
+} */
+
 .reveal.reveal-bottom {
     transform: translateY(50px);
 }
@@ -99,6 +104,74 @@ section {
     opacity: 1;
     transform: translate(0, 0);
 }
+
+
+/* ИНТРО */
+
+/* .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    pointer-events: none;
+    background-color: var(--black);
+    transition: background-color 0s 1s;
+}
+
+.intro:has(.intro-title p.moved) {
+    background: none
+}
+
+.intro-title {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+}
+
+.intro-title p {
+    font-size: 52px;
+    transition: transform 1s ease;
+}
+
+.intro-title p.moved {
+    transform: translateY(-40vh) scale(.5);
+}
+.intro-curtains {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+}
+
+.curtain {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: var(--black);
+    transition: transform 1.2s cubic-bezier(.76, 0, .24, 1);
+}
+
+.curtain-top {
+    top: 0;
+    transform-origin: top;
+}
+
+.curtain-bottom {
+    bottom: 0;
+    transform-origin: bottom;
+}
+
+.intro-curtains.open .curtain-top {
+    transform: scaleY(0);
+}
+
+.intro-curtains.open .curtain-bottom {
+    transform: scaleY(0);
+} */
+
 
 .hero {
     min-height: 790px;
@@ -332,7 +405,7 @@ section {
 
 .group-music {
     --hotspot-x: 32%;
-    --hotspot-y: 35%;
+    --hotspot-y: 33%;
 }
 
 .group-music .callout,
@@ -343,17 +416,17 @@ section {
 
 .group-poster {
     --hotspot-x: 60%;
-    --hotspot-y: 30.5%;
+    --hotspot-y: 28.5%;
 }
 
 .group-reality {
     --hotspot-x: 66.5%;
-    --hotspot-y: 45.1%;
+    --hotspot-y: 43.1%;
 }
 
 .group-characters {
     --hotspot-x: 50%;
-    --hotspot-y: 84.3%;
+    --hotspot-y: 81.3%;
 }
 
 .group-characters .callout {
@@ -364,7 +437,7 @@ section {
 
 .group-demo {
     --hotspot-x: 38.5%;
-    --hotspot-y: 75.4%;
+    --hotspot-y: 72.4%;
 }
 
 @media (max-width: 900px) {
@@ -416,9 +489,14 @@ section {
 .hero-apprentice {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: start;
+    background-image: url(./assets/images/crack\ on\ the\ wall.webp);
+    background-size: auto 100%;
+    background-position: right center;
+    background-repeat: no-repeat;
 }
 
 .hero-apprentice p {
-    text-align: center;
+    text-align: start;
+    width: 60%
 }
