@@ -76,6 +76,10 @@ button:hover {
     transform: translateY(-5px)
 }
 
+.hotspot:hover {
+    transform: none;
+}
+
 section {
 	position: relative;
     margin: 0 auto;
@@ -340,46 +344,47 @@ section {
     vector-effect: non-scaling-stroke;
     stroke-linecap: round;
     stroke-linejoin: round;
+
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     transition: stroke-dashoffset 1s ease;
-}
-
-.leader.active {
-    stroke-dashoffset: 0;
 }
 
 .hotspots-layer {
     position: absolute;
     inset: 0;
     z-index: 1;
-}
-
-.hotspot-group {
-    position: absolute;
-    z-index: 2;
-    inset: 0;
-    width: 100%;
-    height: 100%;
     pointer-events: none;
 }
+
+
 
 .hotspot {
     position: absolute;
     top: var(--hotspot-y);
     left: var(--hotspot-x);
-    width: 12px;
-    height: 12px;
+    width: 36px;
+    height: 36px;
     display: grid;
-    place-items: center;
+    align-items: center;
+    justify-content: center;
     padding: 0;
     border: none;
     border-radius: 50%;
     translate: -50% -50%;
+    z-index: 2;
     pointer-events: auto;
+    background: transparent;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.hotspot span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
     background: #e8a8ff;
     box-shadow: 0 0 7px 3px #c84cff, 0 0 19px 7px rgba(186, 47, 255, .55);
-    cursor: pointer;
     animation: heartbeat 1.8s ease-in-out infinite;
 }
 /* 
@@ -432,101 +437,103 @@ section {
     }
 } */
 
-.group-music .hotspot::before, .group-music .hotspot {
-    animation-delay: 0s;
-}
-
-.group-poster .hotspot::before, .group-poster .hotspot {
-    animation-delay: 0.4s;
-}
-
-.group-reality .hotspot::before, .group-reality .hotspot {
-    animation-delay: 0.8s;
-}
-
-.group-characters .hotspot::before, .group-characters .hotspot {
-    animation-delay: 1.2s;
-}
-
-.group-demo .hotspot::before, .group-demo .hotspot {
-    animation-delay: 1.2s;
-}
-
 .callout {
     position: absolute;
-    left: calc(var(--hotspot-x) + 4.5%);
-    top: var(--hotspot-y);
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    transform: translateY(-50%);
-    color: #fff;
+    color: var(--white);
+    border: 1px solid var(--white);
+    border-radius: 8px 3px 10px 4px;
+    padding: .1rem 1.2rem;
     text-decoration: none;
     white-space: nowrap;
     opacity: 0;
     visibility: hidden;
     pointer-events: auto;
+    z-index: 2;
     transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.callout[data-target="music"] {
+    left: -30%;
+    top: var(--hotspot-y);
+    transform: translate(-100%, 25%);
+}
+
+.callout[data-target="poster"] {
+    left: -10%;
+    top: var(--hotspot-y);
+    transform: translate(-100%, 25%);
+}
+
+.callout[data-target="reality"] {
+    left: 110%;
+    top: var(--hotspot-y);
+    transform: translateY(25%);
+}
+
+.callout[data-target="characters"] {
+    left: -10%;
+    top: var(--hotspot-y);
+    transform: translate(-100%, 25%);
+}
+
+.callout[data-target="demo"] {
+    left: 110%;
+    top: var(--hotspot-y);
+    transform: translateY(25%);
 }
 
 .callout b {
     font-weight: 400;
 }
 
-.hotspot-group.active .callout {
+.callout.is-visible {
     opacity: 1;
     visibility: visible;
 }
 
-.hotspot-group:has(.hotspot:hover, .callout:hover) .callout,
-.hotspot-group:focus-within .callout {
-    opacity: 1;
-    visibility: visible;
-}
-
-.hotspots-layer:has(.group-music .hotspot:hover, .group-music .callout:hover, .group-music:focus-within, .group-music.active) [data-line="music"],
-.hotspots-layer:has(.group-poster .hotspot:hover, .group-poster .callout:hover, .group-poster:focus-within, .group-poster.active) [data-line="poster"],
-.hotspots-layer:has(.group-reality .hotspot:hover, .group-reality .callout:hover, .group-reality:focus-within, .group-reality.active) [data-line="reality"],
-.hotspots-layer:has(.group-characters .hotspot:hover, .group-characters .callout:hover, .group-characters:focus-within, .group-characters.active) [data-line="characters"],
-.hotspots-layer:has(.group-demo .hotspot:hover, .group-demo .callout:hover, .group-demo:focus-within, .group-demo.active) [data-line="demo"] {
-    stroke-dashoffset: 0;
-}
-
-.group-music {
+.hotspots-layer [data-target="music"] {
     --hotspot-x: 3%;
     --hotspot-y: 35%;
 }
 
-.group-music .callout,
-.group-demo .callout {
-    right: calc(100% - var(--hotspot-x) + 4.5%);
-    left: auto;
-}
-
-.group-poster {
+.hotspots-layer [data-target="poster"] {
     --hotspot-x: 30%;
     --hotspot-y: 16%;
 }
 
-.group-reality {
+.hotspots-layer [data-target="reality"] {
     --hotspot-x: 75.5%;
     --hotspot-y: 22.1%;
 }
 
-.group-characters {
+.hotspots-layer [data-target="characters"] {
     --hotspot-x: 20%;
     --hotspot-y: 78.3%;
 }
 
-.group-characters .callout {
-    top: calc(var(--hotspot-y) + 2.87%);
-    left: var(--hotspot-x);
-    transform: translateX(-50%);
-}
-
-.group-demo {
+.hotspots-layer [data-target="demo"] {
     --hotspot-x: 78.5%;
     --hotspot-y: 78.4%;
+}
+
+.hotspot[data-target="music"] span {
+    animation-delay: 0s;
+}
+
+.hotspot[data-target="poster"] span {
+    animation-delay: 0.4s;
+}
+
+.hotspot[data-target="reality"] span {
+    animation-delay: 0.8s;
+}
+
+.hotspot[data-target="characters"] span,
+.hotspot[data-target="demo"] span {
+    animation-delay: 1.2s;
 }
 
 @media (max-width: 900px) {
@@ -580,7 +587,7 @@ section {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .hotspot::before {
+    .hotspot span {
         animation: none;
     }
 

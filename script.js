@@ -1,15 +1,19 @@
+// Следит за появлением элементов с классом .reveal в видимой области страницы.
 const observer = new IntersectionObserver((entries) => entries.forEach(entry => {
     if (entry.isIntersecting) {
+        // Запускает CSS-анимацию появления и перестаёт следить за уже показанным элементом.
         entry.target.classList.add('visible');
         observer.unobserve(entry.target);
     }
 }))
 
+// Регистрирует каждый элемент, который должен появляться при прокрутке.
 document.querySelectorAll('.reveal').forEach(el => {
     observer.observe(el);
 });
 
 
+// Неактивный пример старой анимации вступительной заставки.
 // const curtains = document.querySelector('.intro-curtains');
 // const introTitle = document.querySelector('.intro-title p');
 // window.addEventListener('load', () => {
@@ -21,3 +25,175 @@ document.querySelectorAll('.reveal').forEach(el => {
 //         curtains.classList.add('open');
 //     }, 1500);
 // });
+
+
+// Общая область, в которой находятся hotspot-точки, подписи и SVG-линия.
+const layer = document.querySelector('.hotspots-layer');
+// SVG-элемент и единственный путь, геометрию которого строим динамически.
+const svg = layer.querySelector('.leader-lines');
+const path = svg.querySelector('.leader');
+// Идентификатор сейчас активной точки/подписи; нужен, чтобы не перезапускать ту же пару.
+let activeTarget = null;
+// Счётчик запусков: помогает отбрасывать устаревшие callbacks после быстрого переключения.
+let drawVersion = 0;
+// Ссылка на обработчик окончания текущей анимации, чтобы снять его при переключении цели.
+let pendingTransition = null;
+
+// Строит линию для пары .hotspot и .callout с одинаковым data-target.
+function drawLine(target) {
+    // Если эта пара уже активна, ничего не пересчитываем и не перезапускаем.
+    if (activeTarget === target) return;
+
+    // Находит точку и подпись, связанные общим значением data-target.
+    const dot = layer.querySelector(
+        `.hotspot[data-target="${target}"]`
+    );
+
+    const label = layer.querySelector(
+        `.callout[data-target="${target}"]`
+    );
+
+    // Без обоих элементов невозможно построить корректную линию.
+    if (!dot || !label) return;
+
+    // Убирает обработчик завершения предыдущей анимации, если пользователь быстро
+    // переключился на другую точку.
+    if (pendingTransition) {
+        path.removeEventListener('transitionend', pendingTransition);
+        pendingTransition = null;
+    }
+
+    // Запоминает новую активную пару и номер этого запуска.
+    activeTarget = target;
+    const version = ++drawVersion;
+
+    // Скрывает предыдущую подпись; новая станет видимой после прорисовки линии.
+    layer.querySelectorAll('.callout.is-visible').forEach(item => {
+        item.classList.remove('is-visible');
+    });
+
+    // Получает прямоугольники элементов в координатах окна браузера.
+    const bounds = layer.getBoundingClientRect();
+    const dotRect = dot.getBoundingClientRect();
+    const labelRect = label.getBoundingClientRect();
+
+    // Находит центр hotspot и переводит координаты из окна в систему координат слоя.
+    const x1 = dotRect.left + dotRect.width / 2 - bounds.left;
+    const y1 = dotRect.top + dotRect.height / 2 - bounds.top;
+
+    // Так же находит центр подписи относительно слоя.
+    const x2 = labelRect.left + labelRect.width / 2 - bounds.left;
+    const y2 = labelRect.top + labelRect.height / 2 - bounds.top;
+
+    // Разница между центрами показывает направление от точки к подписи.
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+
+    // Начальные значения — центры элементов; ниже они уточняются до ближайших краёв.
+    let startX = x1;
+    let startY = y1;
+    let endX = x2;
+    let endY = y2;
+
+    // Если горизонтальное расстояние не меньше вертикального, соединяем боковые края.
+    if (Math.abs(dx) >= Math.abs(dy)) {
+        // Линия выходит с той стороны точки, которая обращена к подписи.
+        startX = dx >= 0
+            ? dotRect.right - bounds.left
+            : dotRect.left - bounds.left;
+        // Линия заканчивается в центре ближайшей боковой границы подписи.
+        endX = dx > 0
+            ? labelRect.left - bounds.left
+            : labelRect.right - bounds.left;
+        // Подпись и точка выровнены по вертикали, поэтому конец находится на её центре.
+        endY = y2;
+    } else {
+        // Для преимущественно вертикального расположения выбираются верхний/нижний края.
+        startY = dy >= 0
+            ? dotRect.bottom - bounds.top
+            : dotRect.top - bounds.top;
+        // По горизонтали линия идёт к центру подписи.
+        endX = x2;
+        // Завершает линию в центре ближайшей горизонтальной границы подписи.
+        endY = dy > 0
+            ? labelRect.top - bounds.top
+            : labelRect.bottom - bounds.top;
+    }
+
+    // Подгоняет координатную систему SVG под фактический размер слоя в пикселях.
+    svg.setAttribute('viewBox', `0 0 ${bounds.width} ${bounds.height}`);
+
+    // Мгновенно прячет старый путь, чтобы новая линия не появилась поверх старой.
+    path.style.transition = 'none';
+    path.style.strokeDashoffset = '1';
+    // Принудительно применяет сброс до изменения геометрии пути.
+    void getComputedStyle(path).strokeDashoffset;
+
+    // Задаёт SVG-путь от рассчитанной точки начала до точки окончания.
+    path.setAttribute(
+        'd',
+        `M ${startX} ${startY} L ${endX} ${endY}`
+    );
+
+    // Возвращает CSS-переход и фиксирует начальное скрытое состояние перед анимацией.
+    path.style.removeProperty('transition');
+    void getComputedStyle(path).strokeDashoffset;
+
+    // При настройке уменьшения движения сразу показывает линию и подпись без анимации.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        path.style.strokeDashoffset = '0';
+        label.classList.add('is-visible');
+        return;
+    }
+
+    // Показывает подпись только после завершения анимации прорисовки линии.
+    const revealLabel = event => {
+        // Игнорирует другие transitionend-события, например от дочерних SVG-элементов.
+        if (event.target !== path || event.propertyName !== 'stroke-dashoffset') return;
+
+        // Если после запуска уже выбрана другая пара, этот callback устарел.
+        if (version !== drawVersion) {
+            path.removeEventListener('transitionend', revealLabel);
+            if (pendingTransition === revealLabel) pendingTransition = null;
+            return;
+        }
+
+        // Линия дорисована: раскрывает ссылку и очищает обработчик.
+        label.classList.add('is-visible');
+        path.removeEventListener('transitionend', revealLabel);
+        pendingTransition = null;
+    };
+
+    // Сохраняет callback и ждёт окончания CSS-перехода пути.
+    pendingTransition = revealLabel;
+    path.addEventListener('transitionend', revealLabel);
+    // Фиксирует стартовое значение offset до следующего кадра, когда начнётся анимация.
+    void getComputedStyle(path).strokeDashoffset;
+
+    // В следующем кадре снимает смещение штриха: CSS-анимация проявляет линию.
+    requestAnimationFrame(() => {
+        // Не запускает прорисовку, если за это время пользователь выбрал другую пару.
+        if (version !== drawVersion) return;
+        path.style.strokeDashoffset = '0';
+    });
+}
+
+// Обработчик наведения мыши и клавиатурного фокуса на точку или ссылку.
+function handleEnter(event) {
+    // Ищет ближайший hotspot или callout для исходного элемента события.
+    const hotspot = event.target.closest('.hotspot');
+    const callout = event.target.closest('.callout');
+
+    // Берёт общий идентификатор пары из точки или подписи.
+    const target = hotspot?.dataset.target || callout?.dataset.target;
+
+    // Если событие произошло не на hotspot/callout, ничего не делает.
+    if (!target) return;
+
+    // Строит линию и показывает соответствующую подпись после её прорисовки.
+    drawLine(target);
+}
+
+// Наведение активирует мышью; focusin обеспечивает такое же поведение с клавиатуры.
+layer.addEventListener('mouseover', handleEnter);
+layer.addEventListener('focusin', handleEnter);

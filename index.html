@@ -39,49 +39,36 @@
           <img class="hero-heart" src="assets/images/hero-heart.webp" alt="">
           <h1>УЧЕНИК ГЕРОЯ</h1>
 
-          <div class="hotspots-layer">
+          <div class="hotspots-layer group-music">
             <svg class="leader-lines" viewBox="0 0 424 665" preserveAspectRatio="none" aria-hidden="true">
-              <path class="leader" data-line="music" pathLength="1" d="M 135.68 219.45 L 116.6 219.45"></path>
-              <path class="leader" data-line="poster" pathLength="1" d="M 254.4 189.525 L 273.48 189.525"></path>
-              <path class="leader" data-line="reality" pathLength="1" d="M 281.96 286.615 L 301.04 286.615"></path>
-              <path class="leader" data-line="characters" pathLength="1" d="M 212 540.645 L 212 559.725"></path>
-              <path class="leader" data-line="demo" pathLength="1" d="M 163.24 481.26 L 144.16 481.26"></path>
+              <path class="leader" data-line="music poster reality characters demo" pathLength="1"
+                d="M 0 0 L 0 0"></path>
             </svg>
 
-            <div class="hotspot-group group-music" data-target="music">
-              <button class="hotspot" type="button" aria-label="Музыка">
-                <span></span>
-              </button>
-              <a class="callout" href="#music">МУЗЫКА <b>↗</b></a>
-            </div>
+            <button class="hotspot group-music" data-target="music" type="button" aria-label="Музыка">
+              <span></span>
+            </button>
+            <a class="callout group-music" data-target="music" href="#music">МУЗЫКА <b>↗</b></a>
 
-            <div class="hotspot-group group-poster" data-target="poster">
-              <button class="hotspot" type="button" aria-label="Галерея">
-                <span></span>
-              </button>
-              <a class="callout" href="#gallery">ПОСТЕРЫ <b>↗</b></a>
-            </div>
+            <button class="hotspot group-poster" data-target="poster" type="button" aria-label="Галерея">
+              <span></span>
+            </button>
+            <a class="callout group-poster" data-target="poster" href="#gallery">ПОСТЕРЫ <b>↗</b></a>
 
-            <div class="hotspot-group group-reality" data-target="reality">
-              <button class="hotspot" type="button" aria-label="Реальность">
-                <span></span>
-              </button>
-              <a class="callout" href="#reality">РЕАЛЬНОСТЬ <b>↗</b></a>
-            </div>
+            <button class="hotspot group-reality" data-target="reality" type="button" aria-label="Реальность">
+              <span></span>
+            </button>
+            <a class="callout group-reality" data-target="reality" href="#reality">РЕАЛЬНОСТЬ <b>↗</b></a>
 
-            <div class="hotspot-group group-characters" data-target="characters">
-              <button class="hotspot" type="button" aria-label="Персонажи">
-                <span></span>
-              </button>
-              <a class="callout" href="#characters">ПЕРСОНАЖИ <b>↗</b></a>
-            </div>
+            <button class="hotspot group-characters" data-target="characters" type="button" aria-label="Персонажи">
+              <span></span>
+            </button>
+            <a class="callout group-characters" data-target="characters" href="#characters">ПЕРСОНАЖИ <b>↗</b></a>
 
-            <div class="hotspot-group group-demo" data-target="demo">
-              <button class="hotspot" type="button" aria-label="Демо игры">
-                <span></span>
-              </button>
-              <a class="callout" href="#demo">ДЕМО <b>↗</b></a>
-            </div>
+            <button class="hotspot group-demo" data-target="demo" type="button" aria-label="Демо игры">
+              <span></span>
+            </button>
+            <a class="callout group-demo" data-target="demo" href="#demo">ДЕМО <b>↗</b></a>
           </div>
         </div>
 
@@ -93,13 +80,14 @@
     <section id="hero" class="hero-apprentice section-wide">
       <div class="section-narrow hero-inner reveal reveal-left">
         <p>Я знал – Ты придёшь. Да, я вижу тебя. Знаю, что Ты есть. Знаю, кто ты. Но ты не знаешь, кто я. Ты увидишь. Мы
-        ещё встретимся. А пока расскажу тебе историю.</p>
-      <p>Есть мальчик. Руслан Льдов. Он живет там же, где и Ты. Дышит тем же воздухом. Ходит теми же тротуарами. Живёт в
-        соседнем доме. Питается той же едой. Вы – незнакомцы, шагнувшие мимо друг друга на улице. Он – тень. Ты – выше
-        нас всех. Но клянусь, я изменю это.</p>
-      <p>Я сделаю его героем. Никто не сможет мне помешать. Даже Ты.</p>
-      <button class="btn" id="stop">Помешать</button>
-      <p id="late" role="status"></p>
+          ещё встретимся. А пока расскажу тебе историю.</p>
+        <p>Есть мальчик. Руслан Льдов. Он живет там же, где и Ты. Дышит тем же воздухом. Ходит теми же тротуарами. Живёт
+          в
+          соседнем доме. Питается той же едой. Вы – незнакомцы, шагнувшие мимо друг друга на улице. Он – тень. Ты – выше
+          нас всех. Но клянусь, я изменю это.</p>
+        <p>Я сделаю его героем. Никто не сможет мне помешать. Даже Ты.</p>
+        <button class="btn" id="stop">Помешать</button>
+        <p id="late" role="status"></p>
       </div>
     </section>
     <section id="reality" class="reality section-narrow">
@@ -109,13 +97,21 @@
           <figcaption>СТРАНА Р. / НАСТОЯЩЕЕ ВРЕМЯ</figcaption>
         </figure>
         <div class="reality-copy">
-          <div class="fact"><span class="eyebrow">МЕСТО ДЕЙСТВИЯ</span><p>Страна Р. Родные улицы, родные светофоры, родной хтонический вайб городов.</p></div>
-          <div class="fact"><span class="eyebrow">ЖАНР</span><p>Философский хоррор. По-другому эту жизнь не назовёшь.</p></div>
-          <div class="fact"><span class="eyebrow">ВРЕМЯ</span><p>Настоящая современность. А какое ещё?</p></div>
-          <blockquote>«В чём смысл жизни?»<br><small>В один из таких вот дней мальчик задаёт вопрос.</small></blockquote>
+          <div class="fact"><span class="eyebrow">МЕСТО ДЕЙСТВИЯ</span>
+            <p>Страна Р. Родные улицы, родные светофоры, родной хтонический вайб городов.</p>
+          </div>
+          <div class="fact"><span class="eyebrow">ЖАНР</span>
+            <p>Философский хоррор. По-другому эту жизнь не назовёшь.</p>
+          </div>
+          <div class="fact"><span class="eyebrow">ВРЕМЯ</span>
+            <p>Настоящая современность. А какое ещё?</p>
+          </div>
+          <blockquote>«В чём смысл жизни?»<br><small>В один из таких вот дней мальчик задаёт вопрос.</small>
+          </blockquote>
         </div>
       </div>
-      <p class="reality-outro">Думаешь, он находит ответ? Лучше. Он обретает независимость от вопросов. Никаких «но». Только действие.</p>
+      <p class="reality-outro">Думаешь, он находит ответ? Лучше. Он обретает независимость от вопросов. Никаких «но».
+        Только действие.</p>
     </section>
   </main>
 </body>
