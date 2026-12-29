@@ -250,3 +250,45 @@ layer.addEventListener('focusin', handleEnter);
         portrait.prepend(particles);
     });
 })();
+
+
+
+const charCards = document.querySelector('.character-cards');
+charCards.addEventListener('pointerdown', openCharPanel);
+charCards.addEventListener('change', updateTagSelection);
+
+function openCharPanel(e) {
+    const card = e.target.closest('.character-card');
+    if (!card) return;
+    if (card.classList.contains('is-active')) return;
+
+    charCards.querySelectorAll('.character-card.is-active').forEach(el => {
+        el.classList.remove('is-active');
+        const panel = el.querySelector('.character-panel');
+        if (panel) panel.hidden = true;
+    });
+    card.classList.add('is-active');
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    const panel = card.querySelector('.character-panel');
+    if (panel) panel.hidden = false;
+}
+
+document.addEventListener('pointerdown', closeCharPanel);
+function closeCharPanel(e) {
+    const activeCard = charCards.querySelector('.character-card.is-active');
+    if (!activeCard || activeCard.contains(e.target)) return;
+    activeCard.classList.remove('is-active');
+    const panel = activeCard.querySelector('.character-panel');
+    if (panel) panel.hidden = true;
+}
+
+function updateTagSelection(e) {
+    const tagList = e.target.closest('.tag-list');
+    if (!tagList) return;
+
+    const selectedCount = tagList.querySelectorAll('input:checked').length;
+    tagList.querySelectorAll('input:not(:checked)').forEach(checkbox => {
+        checkbox.disabled = selectedCount >= 5;
+    });
+}
