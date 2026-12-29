@@ -41,8 +41,8 @@
 
           <div class="hotspots-layer group-music">
             <svg class="leader-lines" viewBox="0 0 424 665" preserveAspectRatio="none" aria-hidden="true">
-              <path class="leader" data-line="music poster reality characters demo" pathLength="1"
-                d="M 0 0 L 0 0"></path>
+              <path class="leader" data-line="music poster reality characters demo" pathLength="1" d="M 0 0 L 0 0">
+              </path>
             </svg>
 
             <button class="hotspot group-music" data-target="music" type="button" aria-label="Музыка">
@@ -91,6 +91,7 @@
       </div>
     </section>
     <section id="reality" class="reality section-narrow">
+      <h2>РЕАЛЬНОСТЬ</h2>
       <div class="reality-grid">
         <figure class="reality-image">
           <img src="assets/images/bg-garages.webp" alt="Ночная улица с гаражами" loading="lazy">
@@ -112,6 +113,103 @@
       </div>
       <p class="reality-outro">Думаешь, он находит ответ? Лучше. Он обретает независимость от вопросов. Никаких «но».
         Только действие.</p>
+    </section>
+    <section id="characters" class="section-narrow characters">
+      <h2>ПЕРСОНАЖИ</h2>
+      <!-- Сетка персонажей -->
+      <div class="character-cards">
+
+        <article class="character-card" data-id="ruslan">
+          <figure class="portrait">
+            <img class="character-portrait character-portrait-default" alt="">
+            <img class="character-portrait character-portrait-hover" alt="">
+            <figcaption class="name">Руслан Льдов</figcaption>
+          </figure>
+        </article>
+
+        <article class="character-card" data-id="bogdan">
+          <figure class="portrait">
+            <img src="./assets/images/characters/Bogdan neutral.webp"
+              class="character-portrait character-portrait-default" alt="">
+            <img src="./assets/images/characters/Bogdan lil angry p2.webp"
+              class="character-portrait character-portrait-hover" alt="">
+            <figcaption class="name">Богдан Алмазов</figcaption>
+          </figure>
+        </article>
+
+        <article class="character-card" data-id="alexander">
+          <figure class="portrait">
+            <img src="./assets/images/characters/sasha neutral.webp"
+              class="character-portrait character-portrait-default" alt="">
+            <img src="./assets/images/characters/sasha neutral p2.webp"
+              class="character-portrait character-portrait-hover" alt="">
+            <figcaption class="name">Александр Алмазов</figcaption>
+          </figure>
+        </article>
+
+        <article class="character-card" data-id="liza">
+          <figure class="portrait">
+            <img src="./assets/images/characters/Liza neutral.webp"
+              class="character-portrait character-portrait-default" alt="">
+            <img src="./assets/images/characters/Liza displeased.webp"
+              class="character-portrait character-portrait-hover" alt="">
+            <figcaption class="name">Лиза Хатьянова</figcaption>
+          </figure>
+        </article>
+
+        <article class="character-card" data-id="friend">
+          <figure class="portrait">
+            <img src="./assets/images/characters/Dryk p2 head torwards.webp"
+              class="character-portrait character-portrait-default" alt="">
+            <img src="./assets/images/characters/Dryk neutral.webp" class="character-portrait character-portrait-hover"
+              alt="">
+            <figcaption class="name">Друг</figcaption>
+          </figure>
+        </article>
+
+        <article class="character-card" data-id="unknown">
+          <figure class="portrait">
+            <img src="./assets/images/characters/smeared.webp" class="character-portrait" alt="">
+            <figcaption class="name">???</figcaption>
+          </figure>
+        </article>
+
+      </div>
+
+      <!-- Одна общая панель -->
+      <div class="character-panel" id="characterPanel">
+
+        <div class="expanded-panel">
+          <h2 id="panelTitle">Какой он?</h2>
+
+          <p class="hint" id="panelHint">
+            Выбери ровно пять вариантов, которые, по-твоему,
+            подходят персонажу.
+          </p>
+
+          <div class="tags" id="tags">
+            <!-- Теги создаются через JS -->
+          </div>
+
+          <div class="panel-footer">
+            <div class="counter">
+              Выбрано: <strong id="count">0</strong> / 5
+            </div>
+
+            <div class="actions">
+              <button class="action" id="back" type="button">
+                Свернуть
+              </button>
+
+              <button class="action primary" id="confirm" type="button" disabled>
+                Подтвердить
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
     </section>
   </main>
 </body>

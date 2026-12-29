@@ -197,3 +197,56 @@ function handleEnter(event) {
 // Наведение активирует мышью; focusin обеспечивает такое же поведение с клавиатуры.
 layer.addEventListener('mouseover', handleEnter);
 layer.addEventListener('focusin', handleEnter);
+
+(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const cards = document.querySelectorAll(
+        '#characters .character-card:not([data-id="unknown"])'
+    );
+    const randomBetween = (min, max) => Math.random() * (max - min) + min;
+
+    cards.forEach(card => {
+        const portrait = card.querySelector('.portrait');
+        if (!portrait || portrait.querySelector('.character-firefly')) return;
+
+        const particles = document.createDocumentFragment();
+
+        for (let i = 0; i < 10; i += 1) {
+            const particle = document.createElement('span');
+            const duration = randomBetween(11, 23);
+            const brightness = randomBetween(0.35, 0.8);
+            const leftSide = Math.random() < 0.5;
+
+            particle.className = 'character-firefly';
+            particle.style.setProperty(
+                '--firefly-x',
+                `${randomBetween(leftSide ? 3 : 84, leftSide ? 17 : 97)}%`
+            );
+            particle.style.setProperty('--firefly-y', `${randomBetween(14, 88)}%`);
+            particle.style.setProperty('--firefly-size', `${randomBetween(2, 4.5)}px`);
+            particle.style.setProperty('--firefly-brightness', brightness.toFixed(2));
+            particle.style.setProperty('--firefly-dim', (brightness * 0.55).toFixed(2));
+            particle.style.setProperty('--firefly-duration', `${duration.toFixed(2)}s`);
+            particle.style.setProperty(
+                '--firefly-delay',
+                `-${randomBetween(0, duration).toFixed(2)}s`
+            );
+
+            for (let step = 1; step <= 3; step += 1) {
+                particle.style.setProperty(
+                    `--drift-${step}-x`,
+                    `${randomBetween(-18, 18).toFixed(1)}px`
+                );
+                particle.style.setProperty(
+                    `--drift-${step}-y`,
+                    `${randomBetween(-22, 22).toFixed(1)}px`
+                );
+            }
+
+            particles.append(particle);
+        }
+
+        portrait.prepend(particles);
+    });
+})();
