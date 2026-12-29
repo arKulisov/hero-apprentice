@@ -20,88 +20,79 @@
   </form>
 </dialog> -->
   <main>
-    <section class="hero" id="home" aria-label="Главная">
-      <!-- <div class="intro">
-        <div class="intro-title">
-          <p>ИНТЕРАКТИВНАЯ НОВЕЛЛА</p>
+    <section class="hero section-narrow" id="home" aria-label="Главная">
+      <div class="hero-meta-row">
+        <div class="hero-meta hero-meta-left reveal reveal-top">
+          <span class="eyebrow">ИНТЕРАКТИВНАЯ <br>НОВЕЛЛА</span>
+          <span class="meta-line"></span>
+          <span class="meta-small">ПУТЬ ГЕРОЯ — СУИЦИД <BR>ЧЕРЕЗ СТОИЦИЗМ</span>
         </div>
-
-        <div class="intro-curtains">
-          <div class="curtain curtain-top"></div>
-          <div class="curtain curtain-bottom"></div>
+        <div class="hero-meta hero-meta-right reveal reveal-bottom">
+          <span class="meta-small">ТЫ — ВЫШЕ НАС ВСЕХ.<br>НО Я ИЗМЕНЮ ЭТО.</span>
+          <span class="meta-line"></span>
+          <a class="scroll-cue" href="#hero">ЛИСТАЙ ВНИЗ <span>↓</span></a>
         </div>
-      </div> -->
-      <div class="hero-meta hero-meta-left reveal reveal-left">
-        <span class="eyebrow">ИНТЕРАКТИВНАЯ НОВЕЛЛА</span>
-        <span class="meta-line"></span>
-        <span class="meta-small">ПУТЬ ГЕРОЯ — СУИЦИД<br>ЧЕРЕЗ СТОИЦИЗМ</span>
       </div>
 
       <div class="heart-stage reveal reveal-bottom" id="heartStage">
+        <div class="hero-brand">
+          <img class="hero-heart" src="assets/images/hero-heart.webp" alt="">
+          <h1>УЧЕНИК ГЕРОЯ</h1>
 
-        <img class="hero-heart" src="assets/images/heart-hero.webp"
-          alt="Анатомическое сердце с надписью «Ученик героя»">
+          <div class="hotspots-layer">
+            <svg class="leader-lines" viewBox="0 0 424 665" preserveAspectRatio="none" aria-hidden="true">
+              <path class="leader" data-line="music" pathLength="1" d="M 135.68 219.45 L 116.6 219.45"></path>
+              <path class="leader" data-line="poster" pathLength="1" d="M 254.4 189.525 L 273.48 189.525"></path>
+              <path class="leader" data-line="reality" pathLength="1" d="M 281.96 286.615 L 301.04 286.615"></path>
+              <path class="leader" data-line="characters" pathLength="1" d="M 212 540.645 L 212 559.725"></path>
+              <path class="leader" data-line="demo" pathLength="1" d="M 163.24 481.26 L 144.16 481.26"></path>
+            </svg>
+
+            <div class="hotspot-group group-music" data-target="music">
+              <button class="hotspot" type="button" aria-label="Музыка">
+                <span></span>
+              </button>
+              <a class="callout" href="#music">МУЗЫКА <b>↗</b></a>
+            </div>
+
+            <div class="hotspot-group group-poster" data-target="poster">
+              <button class="hotspot" type="button" aria-label="Галерея">
+                <span></span>
+              </button>
+              <a class="callout" href="#gallery">ПОСТЕРЫ <b>↗</b></a>
+            </div>
+
+            <div class="hotspot-group group-reality" data-target="reality">
+              <button class="hotspot" type="button" aria-label="Реальность">
+                <span></span>
+              </button>
+              <a class="callout" href="#reality">РЕАЛЬНОСТЬ <b>↗</b></a>
+            </div>
+
+            <div class="hotspot-group group-characters" data-target="characters">
+              <button class="hotspot" type="button" aria-label="Персонажи">
+                <span></span>
+              </button>
+              <a class="callout" href="#characters">ПЕРСОНАЖИ <b>↗</b></a>
+            </div>
+
+            <div class="hotspot-group group-demo" data-target="demo">
+              <button class="hotspot" type="button" aria-label="Демо игры">
+                <span></span>
+              </button>
+              <a class="callout" href="#demo">ДЕМО <b>↗</b></a>
+            </div>
+          </div>
+        </div>
 
         <div class="heart-vignette" aria-hidden="true"></div>
-
-        <div class="hotspots-layer">
-
-          <svg class="leader-lines" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
-            <path class="leader" data-line="music"></path>
-            <path class="leader" data-line="poster"></path>
-            <path class="leader" data-line="reality"></path>
-            <path class="leader" data-line="characters"></path>
-            <path class="leader" data-line="demo"></path>
-          </svg>
-
-          <div class="hotspot-group group-music" data-target="music">
-            <button class="hotspot" type="button" aria-label="Музыка">
-              <span></span>
-            </button>
-            <a class="callout" href="#music">МУЗЫКА <b>↗</b></a>
-          </div>
-
-          <div class="hotspot-group group-poster" data-target="poster">
-            <button class="hotspot" type="button" aria-label="Галерея">
-              <span></span>
-            </button>
-            <a class="callout" href="#gallery">ПОСТЕРЫ <b>↗</b></a>
-          </div>
-
-          <div class="hotspot-group group-reality" data-target="reality">
-            <button class="hotspot" type="button" aria-label="Реальность">
-              <span></span>
-            </button>
-            <a class="callout" href="#reality">РЕАЛЬНОСТЬ <b>↗</b></a>
-          </div>
-
-          <div class="hotspot-group group-characters" data-target="characters">
-            <button class="hotspot" type="button" aria-label="Персонажи">
-              <span></span>
-            </button>
-            <a class="callout" href="#characters">ПЕРСОНАЖИ <b>↗</b></a>
-          </div>
-
-          <div class="hotspot-group group-demo" data-target="demo">
-            <button class="hotspot" type="button" aria-label="Демо игры">
-              <span></span>
-            </button>
-            <a class="callout" href="#demo">ДЕМО <b>↗</b></a>
-          </div>
-
-        </div>
       </div>
-
-      <!-- <div class="hero-meta hero-meta-right reveal reveal-right">
-        <span class="meta-small">ТЫ — ВЫШЕ НАС ВСЕХ.<br>НО Я ИЗМЕНЮ ЭТО.</span>
-        <span class="meta-line"></span>
-        <a class="scroll-cue" href="#intro">ЛИСТАЙ ВНИЗ <span>↓</span></a>
-      </div> -->
     </section>
 
 
-    <section id="hero" class="hero-apprentice reveal reveal-left">
-      <p>Я знал – Ты придёшь. Да, я вижу тебя. Знаю, что Ты есть. Знаю, кто ты. Но ты не знаешь, кто я. Ты увидишь. Мы
+    <section id="hero" class="hero-apprentice section-wide">
+      <div class="section-narrow hero-inner reveal reveal-left">
+        <p>Я знал – Ты придёшь. Да, я вижу тебя. Знаю, что Ты есть. Знаю, кто ты. Но ты не знаешь, кто я. Ты увидишь. Мы
         ещё встретимся. А пока расскажу тебе историю.</p>
       <p>Есть мальчик. Руслан Льдов. Он живет там же, где и Ты. Дышит тем же воздухом. Ходит теми же тротуарами. Живёт в
         соседнем доме. Питается той же едой. Вы – незнакомцы, шагнувшие мимо друг друга на улице. Он – тень. Ты – выше
@@ -109,8 +100,9 @@
       <p>Я сделаю его героем. Никто не сможет мне помешать. Даже Ты.</p>
       <button class="btn" id="stop">Помешать</button>
       <p id="late" role="status"></p>
+      </div>
     </section>
-    <section id="reality" class="reality">
+    <section id="reality" class="reality section-narrow">
       <div class="reality-grid">
         <figure class="reality-image">
           <img src="assets/images/bg-garages.webp" alt="Ночная улица с гаражами" loading="lazy">

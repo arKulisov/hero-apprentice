@@ -4,6 +4,12 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: 'Lem';
+    src: url('./assets/fonts/lemSRIFTISHE_full.ttf') format('truetype');
+    font-display: swap;
+}
+
 :root {
     --black: #080709;
     --panel: #111014;
@@ -34,6 +40,7 @@ body {
     color: var(--font);
     font-family: var(--serif), Georgia, serif;
     font-size: 15px;
+    line-height: 1.5em;
     overflow-x: hidden;
 }
 
@@ -70,8 +77,21 @@ button:hover {
 }
 
 section {
-	padding: 6rem max(1rem,calc(50% - 550px));
 	position: relative;
+    margin: 0 auto;
+}
+
+.section-narrow {
+    width: 1120px;
+    border-top: 1px solid var(--line);
+    padding: 6rem 0
+
+}
+
+.section-wide {
+    width: 100%;
+    display: flex;
+    justify-content: center;
 }
 
 ::selection {
@@ -91,6 +111,14 @@ section {
 
 .reveal.reveal-bottom {
     transform: translateY(50px);
+}
+
+.reveal.reveal-top {
+    transform: translateY(-50px);
+}
+
+.hero-meta.reveal {
+    transition-delay: 1s;
 }
 
 .reveal.reveal-left {
@@ -175,12 +203,13 @@ section {
 
 
 .hero {
-    min-height: 790px;
-    /* height: min(100svh, 960px);
-    max-height: 980px; */
+    width: min(100%, 1120px);
+    --heart-title-before: 59fr;
+    --heart-title-after: 41fr;
     position: relative;
     display: grid;
-    grid-template-columns: minmax(170px, 1fr) minmax(0, 900px) minmax(170px, 1fr);
+    grid-template-rows: minmax(0, var(--heart-title-before)) 0px minmax(0, var(--heart-title-after));
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(360px, 58vw)) minmax(0, 1fr);
     align-items: center;
     justify-content: center;
     padding-top: 0;
@@ -192,13 +221,19 @@ section {
 	display: flex;
 	flex-direction: column;
 	gap: 14px;
-	width: 170px;
+	width: 100%;
 	font-size: 14px;
+}
+
+.hero-meta-row {
+    display: contents;
 }
 
 .hero-meta-left {
     grid-column: 1;
+    grid-row: 2;
     justify-self: start;
+    align-self: center;
 }
 
 .eyebrow, .overline {
@@ -221,7 +256,9 @@ section {
 
 .hero-meta-right {
 	grid-column: 3;
+    grid-row: 2;
 	justify-self: end;
+    align-self: center;
 	align-items: flex-end;
 	text-align: right;
 }
@@ -235,19 +272,49 @@ section {
 .heart-stage {
     position: relative;
     grid-column: 2;
+    grid-row: 1 / -1;
     z-index: 1;
     width: 100%;
-    max-width: 900px;
-    aspect-ratio: 1;
     display: grid;
-    place-items: center;
+}
+
+.hero-brand {
+    position: relative;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, var(--heart-title-before)) 0px minmax(0, var(--heart-title-after));
 }
 
 .hero-heart {
+    grid-column: 1;
+    grid-row: 1 / -1;
     display: block;
-    width: 70%;
-    height: 70%;
+    width: 100%;
     object-fit: contain;
+}
+
+.hero-brand h1 {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+    justify-self: center;
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    font-size: 6.3rem;
+    font-family: Lem, Georgia, serif;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--white);
+    transform: scaleY(2);
+    transform-origin: center;
+    cursor: pointer;
+}
+
+.hero-brand h1:hover {
+    color: var(--purple-bright);
 }
 
 .heart-vignette {
@@ -270,6 +337,7 @@ section {
     fill: none;
     stroke: rgba(255, 255, 255, 0.8);
     stroke-width: 1;
+    vector-effect: non-scaling-stroke;
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-dasharray: 1;
@@ -284,21 +352,22 @@ section {
 .hotspots-layer {
     position: absolute;
     inset: 0;
+    z-index: 1;
 }
 
 .hotspot-group {
     position: absolute;
     z-index: 2;
-    left: var(--hotspot-x);
-    top: var(--hotspot-y);
-    width: 0;
-    height: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
 }
 
 .hotspot {
     position: absolute;
-    top: 0;
-    left: 0;
+    top: var(--hotspot-y);
+    left: var(--hotspot-x);
     width: 12px;
     height: 12px;
     display: grid;
@@ -306,7 +375,8 @@ section {
     padding: 0;
     border: none;
     border-radius: 50%;
-    transform: translate(-50%, -50%);
+    translate: -50% -50%;
+    pointer-events: auto;
     background: #e8a8ff;
     box-shadow: 0 0 7px 3px #c84cff, 0 0 19px 7px rgba(186, 47, 255, .55);
     cursor: pointer;
@@ -384,8 +454,8 @@ section {
 
 .callout {
     position: absolute;
-    left: calc(100% + 18px);
-    top: 50%;
+    left: calc(var(--hotspot-x) + 4.5%);
+    top: var(--hotspot-y);
     display: inline-flex;
     align-items: center;
     gap: 7px;
@@ -395,6 +465,7 @@ section {
     white-space: nowrap;
     opacity: 0;
     visibility: hidden;
+    pointer-events: auto;
     transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
@@ -407,52 +478,79 @@ section {
     visibility: visible;
 }
 
+.hotspot-group:has(.hotspot:hover, .callout:hover) .callout,
+.hotspot-group:focus-within .callout {
+    opacity: 1;
+    visibility: visible;
+}
+
+.hotspots-layer:has(.group-music .hotspot:hover, .group-music .callout:hover, .group-music:focus-within, .group-music.active) [data-line="music"],
+.hotspots-layer:has(.group-poster .hotspot:hover, .group-poster .callout:hover, .group-poster:focus-within, .group-poster.active) [data-line="poster"],
+.hotspots-layer:has(.group-reality .hotspot:hover, .group-reality .callout:hover, .group-reality:focus-within, .group-reality.active) [data-line="reality"],
+.hotspots-layer:has(.group-characters .hotspot:hover, .group-characters .callout:hover, .group-characters:focus-within, .group-characters.active) [data-line="characters"],
+.hotspots-layer:has(.group-demo .hotspot:hover, .group-demo .callout:hover, .group-demo:focus-within, .group-demo.active) [data-line="demo"] {
+    stroke-dashoffset: 0;
+}
+
 .group-music {
-    --hotspot-x: 32%;
-    --hotspot-y: 33%;
+    --hotspot-x: 3%;
+    --hotspot-y: 35%;
 }
 
 .group-music .callout,
 .group-demo .callout {
-    right: calc(100% + 18px);
+    right: calc(100% - var(--hotspot-x) + 4.5%);
     left: auto;
 }
 
 .group-poster {
-    --hotspot-x: 60%;
-    --hotspot-y: 28.5%;
+    --hotspot-x: 30%;
+    --hotspot-y: 16%;
 }
 
 .group-reality {
-    --hotspot-x: 66.5%;
-    --hotspot-y: 43.1%;
+    --hotspot-x: 75.5%;
+    --hotspot-y: 22.1%;
 }
 
 .group-characters {
-    --hotspot-x: 50%;
-    --hotspot-y: 81.3%;
+    --hotspot-x: 20%;
+    --hotspot-y: 78.3%;
 }
 
 .group-characters .callout {
-    top: calc(100% + 18px);
-    left: 50%;
+    top: calc(var(--hotspot-y) + 2.87%);
+    left: var(--hotspot-x);
     transform: translateX(-50%);
 }
 
 .group-demo {
-    --hotspot-x: 38.5%;
-    --hotspot-y: 72.4%;
+    --hotspot-x: 78.5%;
+    --hotspot-y: 78.4%;
 }
 
 @media (max-width: 900px) {
     .hero {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto;
-        row-gap: 16px;
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr) minmax(0, min(360px, 58vw)) minmax(0, 1fr);
     }
 
     .hero-meta {
+        font-size: 12px;
+    }
+
+    .hero-brand h1 {
+        font-size: clamp(2rem, 5vw, 3rem);
+    }
+}
+
+@media (max-width: 720px) {
+    .hero {
         width: 100%;
+        padding: 2rem 1rem;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        row-gap: 1.5rem;
     }
 
     .hero-meta-left {
@@ -460,16 +558,18 @@ section {
         grid-row: 1;
     }
 
+    .heart-stage {
+        grid-column: 1;
+        grid-row: 2;
+        width: min(58vw, 360px);
+        justify-self: center;
+    }
+
     .hero-meta-right {
         grid-column: 1;
         grid-row: 3;
     }
 
-    .heart-stage {
-        grid-column: 1 / -1;
-        grid-row: 2;
-        width: min(79.5vw, 900px, calc(100svh - 220px));
-    }
 }
 
 
@@ -492,12 +592,18 @@ section {
 
 .hero-apprentice {
     display: flex;
-    flex-direction: column;
+    flex-direction: center;
     align-items: start;
     background-image: url(./assets/images/crack\ on\ the\ wall.webp);
     background-size: auto 100%;
     background-position: right center;
     background-repeat: no-repeat;
+}
+
+.hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
 }
 
 .hero-apprentice p {
@@ -550,8 +656,15 @@ section {
 }
 
 .fact {
+    display: flex;
+    flex-direction: column;
 	padding: 17px 0;
 	border-bottom: 1px solid var(--line);
+    gap: 10px;
+}
+
+.fact p {
+    margin: 0;
 }
 
 .reality-copy blockquote {
@@ -569,7 +682,7 @@ section {
 }
 
 .reality-outro {
-	color: #c27bd0;
+	color: var(--purple-bright);
 	font-size: 20px;
 	line-height: 1.6;
 }
