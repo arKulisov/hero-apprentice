@@ -292,3 +292,53 @@ function updateTagSelection(e) {
         checkbox.disabled = selectedCount >= 5;
     });
 }
+const gallery = document.querySelector('.gallery-grid');
+const lightbox = document.querySelector('.lightbox');
+const lightboxImage = document.querySelector('.lightbox-image');
+
+gallery.addEventListener('pointerdown', showLightbox);
+
+function showLightbox(e) {
+    const openLB = e.target.closest('.gallery-item');
+    if (!openLB) return;
+    const source = openLB.querySelector('img').src;
+    lightbox.querySelector('.lightbox-image').src = source;
+    console.log(source)
+    lightbox.showModal();
+}
+
+let currentIndex = 0;
+
+
+
+function showImage(index) {
+    currentIndex = index;
+
+    lightboxImage.src = images[currentIndex];
+}
+
+const nextBtn = document.querySelector('.lightbox-next');
+const prevBtn = document.querySelector('.lightbox-prev');
+const closeBtn = document.querySelector('.lightbox-close');
+
+function closeLightbox(event) {
+    if (event.target === closeBtn || event.target === lightbox) {
+        lightbox.close();
+    }
+}
+
+const images = [
+    './assets/images/gallery/scene_01.webp',
+    './assets/images/gallery/scene_02.webp',
+    './assets/images/gallery/scene_03.webp',
+    './assets/images/gallery/scene_04.webp',
+    './assets/images/gallery/scene_05.webp',
+    './assets/images/gallery/scene_06.webp',
+    './assets/images/gallery/scene_07.webp',
+    './assets/images/gallery/scene_08.webp'
+];
+
+
+nextBtn.addEventListener('pointerdown', () => showImage((currentIndex + 1) % images.length));
+prevBtn.addEventListener('pointerdown', () => showImage((currentIndex - 1 + images.length) % images.length));
+lightbox.addEventListener('click', closeLightbox);
