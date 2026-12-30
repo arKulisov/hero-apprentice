@@ -290,21 +290,21 @@
     <section id="gallery" class="gallery section-wide">
       <h2>ГАЛЕРЕЯ</h2>
       <div class="gallery-grid">
-        <button class="gallery-item" type="button"><img src="./assets/images/gallery/scene_01.webp"
+        <button class="gallery-item reveal reveal-bottom" type="button"><img src="./assets/images/gallery/scene_01.webp"
             alt="Сцена 1"></button>
-        <button class="gallery-item" type="button"><img src="./assets/images/gallery/scene_02.webp"
+        <button class="gallery-item reveal reveal-bottom" type="button"><img src="./assets/images/gallery/scene_02.webp"
             alt="Сцена 2"></button>
-        <button class="gallery-item" type="button"><img src="./assets/images/gallery/scene_03.webp"
+        <button class="gallery-item reveal reveal-bottom" type="button"><img src="./assets/images/gallery/scene_03.webp"
             alt="Сцена 3"></button>
-        <button class="gallery-item" type="button"><img src="./assets/images/gallery/scene_04.webp"
+        <button class="gallery-item reveal reveal-bottom" type="button"><img src="./assets/images/gallery/scene_04.webp"
             alt="Сцена 4"></button>
-        <button class="gallery-item" type="button"><img src="./assets/images/gallery/scene_05.webp"
+        <button class="gallery-item reveal reveal-bottom" type="button"><img src="./assets/images/gallery/scene_05.webp"
             alt="Сцена 5"></button>
-        <button class="gallery-item" type="button"><img src="./assets/images/gallery/scene_06.webp"
+        <button class="gallery-item reveal reveal-bottom" type="button"><img src="./assets/images/gallery/scene_06.webp"
             alt="Сцена 6"></button>
-        <button class="gallery-item" type="button"><img src="./assets/images/gallery/scene_07.webp"
+        <button class="gallery-item reveal reveal-bottom" type="button"><img src="./assets/images/gallery/scene_07.webp"
             alt="Сцена 7"></button>
-        <button class="gallery-item" type="button"><img src="./assets/images/gallery/scene_08.webp"
+        <button class="gallery-item reveal reveal-bottom" type="button"><img src="./assets/images/gallery/scene_08.webp"
             alt="Сцена 8"></button>
       </div>
       <dialog class="lightbox">
@@ -315,9 +315,102 @@
         <img class="lightbox-image" src="" alt="">
 
         <button class="lightbox-next" type="button">→</button>
-
-        <div class="lightbox-thumbnails"></div>
       </dialog>
+    </section>
+    <section id="audio" class="section-narrow audio">
+      <h2>МУЗЫКА</h2>
+      <div class="audio-inner">
+        <div class="audio-player">
+          <button class="play-button" data-state="play" type="button"><img src="./assets/images/play icon.webp"
+              alt=""></button>
+          <div class="audio-panel">
+            <div class="audio-meta">
+              <span class="audio-name">Prologue</span>
+              <div class="audio-time">
+                <span class="current-time">0:00</span><span aria-hidden="true"> / </span><span class="duration">0:00</span>
+              </div>
+            </div>
+            <span class="audio-author">LeM</span>
+            <input class="progress" type="range" min="0" max="100" value="0">
+          </div>
+          <audio class="audio" src="./assets/audio/LeM - Prologue.mp3"></audio>
+        </div>
+        <div class="audio-player">
+          <button class="play-button" data-state="play" type="button"><img src="./assets/images/play icon.webp"
+              alt=""></button>
+          <div class="audio-panel">
+            <div class="audio-meta">
+              <span class="audio-name">Persecution</span>
+              <div class="audio-time">
+                <span class="current-time">0:00</span><span aria-hidden="true"> / </span><span class="duration">0:00</span>
+              </div>
+            </div>
+            <span class="audio-author">LeM</span>
+            <input class="progress" type="range" min="0" max="100" value="0">
+          </div>
+          <audio class="audio" src="./assets/audio/LeM - Persecution.ogg"></audio>
+        </div>
+        <div class="audio-player">
+          <button class="play-button" data-state="play" type="button"><img src="./assets/images/play icon.webp"
+              alt=""></button>
+          <div class="audio-panel">
+            <div class="audio-meta">
+              <span class="audio-name">Thirst to action</span>
+              <div class="audio-time">
+                <span class="current-time">0:00</span><span aria-hidden="true"> / </span><span class="duration">0:00</span>
+              </div>
+            </div>
+            <span class="audio-author">LeM</span>
+            <input class="progress" type="range" min="0" max="100" value="0">
+          </div>
+          <audio class="audio" src="./assets/audio/LeM - Thirst to action.ogg"></audio>
+        </div>
+        <div class="audio-player">
+          <button class="play-button" data-state="play" type="button"><img src="./assets/images/play icon.webp"
+              alt=""></button>
+          <div class="audio-panel">
+            <div class="audio-meta">
+              <span class="audio-name">Nocturne №19</span>
+              <div class="audio-time">
+                <span class="current-time">0:00</span><span aria-hidden="true"> / </span><span class="duration">0:00</span>
+              </div>
+            </div>
+            <span class="audio-author">Chad Lemson</span>
+            <input class="progress" type="range" min="0" max="100" value="0">
+          </div>
+          <audio class="audio" src="./assets/audio/Chad Lemson - Nocturne №19.ogg"></audio>
+        </div>
+        <div class="audio-player">
+          <button class="play-button" data-state="play" type="button"><img src="./assets/images/play icon.webp"
+              alt=""></button>
+          <div class="audio-panel">
+            <div class="audio-meta">
+              <span class="audio-name">Chopen nocturne №20</span>
+              <div class="audio-time">
+                <span class="current-time">0:00</span><span aria-hidden="true"> / </span><span class="duration">0:00</span>
+              </div>
+            </div>
+            <span class="audio-author">BibaSenpai</span>
+            <input class="progress" type="range" min="0" max="100" value="0">
+          </div>
+          <audio class="audio" src="./assets/audio/BibaSenpai - Chopen nocturne №20.ogg"></audio>
+        </div>
+        <div class="audio-player">
+          <button class="play-button" data-state="play" type="button"><img src="./assets/images/play icon.webp"
+              alt=""></button>
+          <div class="audio-panel">
+            <div class="audio-meta">
+              <span class="audio-name">Lisa Sketch</span>
+              <div class="audio-time">
+                <span class="current-time">0:00</span><span aria-hidden="true"> / </span><span class="duration">0:00</span>
+              </div>
+            </div>
+            <span class="audio-author">Biba Senpai</span>
+            <input class="progress" type="range" min="0" max="100" value="0">
+          </div>
+          <audio class="audio" src="./assets/audio/Biba Senpai - Lisa Sketch.mp3"></audio>
+        </div>
+      </div>
     </section>
   </main>
 </body>

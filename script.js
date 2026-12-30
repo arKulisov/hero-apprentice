@@ -301,9 +301,9 @@ gallery.addEventListener('pointerdown', showLightbox);
 function showLightbox(e) {
     const openLB = e.target.closest('.gallery-item');
     if (!openLB) return;
+    currentIndex = Array.from(gallery.querySelectorAll('.gallery-item')).indexOf(openLB);
     const source = openLB.querySelector('img').src;
     lightbox.querySelector('.lightbox-image').src = source;
-    console.log(source)
     lightbox.showModal();
 }
 
@@ -342,3 +342,90 @@ const images = [
 nextBtn.addEventListener('pointerdown', () => showImage((currentIndex + 1) % images.length));
 prevBtn.addEventListener('pointerdown', () => showImage((currentIndex - 1 + images.length) % images.length));
 lightbox.addEventListener('click', closeLightbox);
+document.addEventListener('keydown', (event) => {
+    if (!lightbox.open) return;
+
+    if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        showImage((currentIndex + 1) % images.length);
+    } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        showImage((currentIndex - 1 + images.length) % images.length);
+    }
+});
+
+
+    const icons = {
+        play: new Image(),
+        playHover: new Image(),
+        pause: new Image(),
+        pauseHover: new Image()
+    };
+
+    icons.play.src = './assets/images/play icon.webp';
+    icons.playHover.src = './assets/images/play icon shine.webp';
+    icons.pause.src = './assets/images/stop icon.webp';
+    icons.pauseHover.src = './assets/images/stop icon shine.webp';
+
+document.querySelectorAll('.audio-player').forEach(player => {
+    const audio = player.querySelector('.audio');
+    const progress = player.querySelector('.progress');
+    const playButton = player.querySelector('.play-button');
+    const playImage = playButton.querySelector('img');
+    const duration = player.querySelector('.duration');
+    const current = player.querySelector('.current-time');
+
+    audio.addEventListener('loadedmetadata', () => {
+    const minutes = Math.floor(audio.duration / 60);
+    const seconds = Math.floor(audio.duration % 60);
+
+    duration.textContent = `${minutes}:${String(seconds).padStart(2, '0')}`;
+    });
+
+
+
+    audio.addEventListener('timeupdate', () => {
+        progress.value = (audio.currentTime / audio.duration) * 100;
+
+        const currentMinutes = Math.floor(audio.currentTime / 60);
+        const currentSeconds = Math.floor(audio.currentTime % 60);
+        current.textContent = `${currentMinutes}:${String(currentSeconds).padStart(2, '0')}`;
+    });
+
+    progress.addEventListener('input', () => {
+        audio.currentTime = (progress.value / 100) * audio.duration;
+    });
+
+    audio.addEventListener('play', () => {
+        document.querySelectorAll('audio.audio').forEach(otherAudio => {
+            if (otherAudio !== audio) otherAudio.pause();
+        });
+        playImage.src = icons.pause.src;
+        playButton.dataset.state = 'stop';
+    });
+
+    audio.addEventListener('pause', () => {
+        playImage.src = icons.play.src;
+        playButton.dataset.state = 'play';
+    });
+
+    playButton.addEventListener('click', () => {
+        if (audio.paused) {
+            audio.play();
+        } else {
+            audio.pause();
+        }
+    });
+
+    playButton.addEventListener('mouseenter', () => {
+        playImage.src = playButton.dataset.state === 'play'
+            ? icons.playHover.src
+            : icons.pauseHover.src;
+    });
+
+    playButton.addEventListener('mouseleave', () => {
+        playImage.src = playButton.dataset.state === 'play'
+            ? icons.play.src
+            : icons.pause.src;
+    });
+});
