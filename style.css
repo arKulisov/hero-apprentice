@@ -34,6 +34,7 @@ body {
 
 a {
     color: inherit;
+    text-decoration: none;
 }
 
 button,
@@ -78,9 +79,12 @@ section, .section-narrow {
 
 .section-narrow {
     width: min(1120px, calc(100% - 32px));
-    border-top: 1px solid var(--line);
     padding: clamp(3rem, 7vw, 6rem) 0;
 
+}
+
+.section-narrow:not(.character-inner, .demo-inner) {
+    border-top: 1px solid var(--line);
 }
 
 .section-narrow.character-inner {
@@ -535,10 +539,10 @@ h2 {
     background-repeat: no-repeat;
 }
 
-.hero-inner {
+.hero-inner, .demo-inner {
     display: flex;
     flex-direction: column;
-    align-items: start;
+    align-items: center;
 }
 
 .hero-apprentice p {
@@ -617,10 +621,6 @@ h2 {
 	color: var(--purple);
 	font-size: 20px;
 	line-height: 1.6;
-}
-
-.characters {
-    position: relative;
 }
 
 .characters::before {
@@ -940,7 +940,8 @@ textarea {
     height: 100%;
 }
 
-.characters {
+.characters, .demo {
+    position: relative;
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);;
 }
@@ -950,7 +951,7 @@ textarea {
 
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     grid-auto-rows: 150px;
     gap: 5px;
     width: 100%
@@ -967,6 +968,7 @@ textarea {
     padding: 0;
     overflow: hidden;
     grid-row: span 2;
+    grid-column: span 3
 }
 
 .gallery-item img {
@@ -1073,6 +1075,7 @@ dialog.lightbox button {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
     width: 100%;
+    position: relative;
 }
 
 .audio-player {
@@ -1087,6 +1090,10 @@ dialog.lightbox button {
     border: 1px solid var(--line);
     background: var(--panel);
     box-shadow: inset 0 0 24px rgba(169, 75, 192, .06);
+}
+
+.audio-bg {
+    position: absolute;
 }
 
 .audio-player .audio {
@@ -1220,6 +1227,9 @@ dialog.lightbox button {
     outline: 2px solid var(--teal);
     outline-offset: 5px;
 }
+
+
+
 
 @font-face {
     font-family: 'LoraLocal';
@@ -1399,8 +1409,13 @@ dialog.lightbox button {
     }
 
     .gallery-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         grid-auto-rows: clamp(100px, 22vw, 150px);
+    }
+
+    .gallery-item {
+        grid-row: span 1;
+        grid-column: span 2;
     }
 
     .callout {
@@ -1440,6 +1455,47 @@ dialog.lightbox button {
         grid-column: 1;
         grid-row: 3;
     }
+}
+
+.contacts-social {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 12px;
+}
+
+.social-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+}
+
+.social-link img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity .2s ease;
+}
+
+
+.social-link-hover {
+    opacity: 0;
+    position: absolute;
+    inset: 0;
+}
+
+.social-link:hover .social-link-default {
+    opacity: 0;
+}
+
+.social-link:hover .social-link-hover {
+    opacity: 1;
 }
 
 @media (max-width: 620px) {
@@ -1501,6 +1557,11 @@ dialog.lightbox button {
     .gallery-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-auto-rows: clamp(96px, 30vw, 140px);
+    }
+
+    .gallery-item {
+        grid-row: span 1;
+        grid-column: span 1;
     }
 
     dialog.lightbox {
