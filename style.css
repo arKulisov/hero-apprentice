@@ -1484,6 +1484,11 @@ dialog.lightbox .lightbox-controls button {
         font-size: clamp(2.5rem, 9vw, 4rem);
     }
 
+    .hero-apprentice {
+        background-size: auto 50%;
+        background-position: right bottom;
+    }
+
     .hero-apprentice p {
         width: 100%;
     }
@@ -1683,6 +1688,13 @@ dialog.lightbox .lightbox-controls button {
     clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
+}
+
+@media (max-width: 700px) {
+    .hero-apprentice {
+        background-size: auto 30%;
+        background-position: right bottom;
+    }
 }
 
 @media (max-width: 620px) {
