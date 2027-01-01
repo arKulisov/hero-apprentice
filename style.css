@@ -384,7 +384,7 @@ h2 {
 
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
-    transition: stroke-dashoffset 1s ease;
+    transition: stroke-dashoffset 0.3s ease;
 }
 
 .hotspots-layer {
@@ -1325,7 +1325,7 @@ dialog.lightbox .lightbox-controls button {
 
 @font-face {
     font-family: 'Lem';
-    src: url('./assets/fonts/lemSRIFTISHE_full.ttf') format('truetype');
+    src: url('./assets/fonts/lemSRIFTISHE.ttf') format('truetype');
     font-display: swap;
 }
 
