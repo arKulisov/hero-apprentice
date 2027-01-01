@@ -11,14 +11,14 @@
 </head>
 
 <body>
-  <!-- <dialog id="gate">
+  <dialog id="age-consent">
   <h2>Тебе есть 18?</h2>
   <p>Это философский хоррор. Он только для взрослых.</p>
   <form method="dialog">
-    <button value="confirm">Да</button>
-    <button value="cancel">Нет</button>
+    <button value="confirm" class="btn">Да</button>
+    <button value="cancel" class="btn">Нет</button>
   </form>
-</dialog> -->
+</dialog>
   <main>
     <section class="hero section-narrow" id="home" aria-label="Главная">
       <div class="hero-meta-row">
@@ -450,6 +450,19 @@
           <img src="./assets/images/social/tt.webp" class="social-link-hover" alt="Twitter">
         </a>
       </div>
+      <form class="feedback-form" name="feedback" method="POST" data-netlify="true">
+        <input type="hidden" name="form-name" value="feedback">
+        <label for="name" class="visually-hidden">Имя</label>
+        <input id="name" type="text" name="name" placeholder="Имя" autocomplete="name" required>
+
+        <label for="email" class="visually-hidden">Почта</label>
+        <input id="email" type="email" name="email" placeholder="Почта" autocomplete="email" required>
+
+        <label for="message" class="visually-hidden">Сообщение</label>
+        <textarea id="message" name="message" placeholder="Сообщение" required></textarea>
+        <button type="submit" class="feedback-submit btn">Отправить</button>
+        <p class="feedback-status" aria-live="polite"></p>
+      </form>
     </section>
   </main>
 </body>

@@ -429,3 +429,62 @@ document.querySelectorAll('.audio-player').forEach(player => {
             : icons.pause.src;
     });
 });
+
+
+
+const feedbackForm = document.querySelector('.feedback-form');
+const feedbackStatus = feedbackForm.querySelector('.feedback-status');
+const submitButton = feedbackForm.querySelector('.feedback-submit');
+
+feedbackForm.addEventListener('submit', async event => {
+    event.preventDefault();
+
+    if (!feedbackForm.checkValidity()) {
+        feedbackForm.reportValidity();
+        return;
+    }
+
+    const formData = new FormData(feedbackForm);
+
+    submitButton.disabled = true;
+    feedbackStatus.textContent = 'Отправляем сообщение...';
+
+    try {
+        const response = await fetch('/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: new URLSearchParams(formData).toString()
+        });
+
+        if (!response.ok) {
+            throw new Error('Ошибка отправки');
+        }
+
+        feedbackStatus.textContent = 'Сообщение успешно отправлено!';
+        feedbackForm.reset();
+
+    } catch (error) {
+        feedbackStatus.textContent = 'Не удалось отправить сообщение. Попробуй ещё раз.';
+
+    } finally {
+        submitButton.disabled = false;
+    }
+});
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    const ageConsent = document.querySelector('#age-consent');
+    if (!localStorage.getItem('ageConsent')) {
+        ageConsent.showModal();
+    }
+
+    ageConsent.addEventListener('close', () => {
+        if (ageConsent.returnValue === 'confirm') {
+            localStorage.setItem('ageConsent', 'true');
+        } else {
+            ageConsent.innerHTML = '<p>Извини, но доступ к сайту разрешён только взрослым.</p>';
+        }
+    });
+})

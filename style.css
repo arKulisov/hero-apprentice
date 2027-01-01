@@ -50,6 +50,23 @@ button {
 
 }
 
+#age-consent {
+    position: fixed;
+    inset: 0;
+    background: var(--black);
+    border: none;
+    color: inherit
+}
+
+#age-consent::backdrop {
+    background-color: var(--black);
+    pointer-events: none;
+}
+#age-consent form {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between
+}
 .btn {
     border: 1px solid var(--purple);
     box-shadow: 0 0 200px 1px var(--purple-bright);
@@ -66,6 +83,10 @@ button {
 
 .btn:hover {
     transform: translateY(-5px);
+}
+
+#age-consent .btn {
+    box-shadow: none;
 }
 
 section, .section-narrow {
@@ -1498,6 +1519,74 @@ dialog.lightbox button {
     opacity: 1;
 }
 
+.feedback-form {
+    width: min(680px, 100%);
+    margin: 24px auto 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: clamp(16px, 3vw, 28px);
+    background:
+        linear-gradient(145deg, rgba(93, 38, 109, .16), transparent 55%),
+        rgba(17, 16, 20, .92);
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
+}
+
+.feedback-form input,
+.feedback-form textarea {
+    width: 100%;
+    min-width: 0;
+    color: var(--white);
+    background: rgba(8, 7, 9, .72);
+    border: 1px solid rgba(235, 224, 238, .16);
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+.feedback-form input {
+    height: 52px;
+    padding: 0 16px;
+}
+
+.feedback-form textarea {
+    grid-column: 1 / -1;
+    min-height: 150px;
+    padding: 14px 16px;
+    resize: none;
+}
+
+.feedback-form input::placeholder,
+.feedback-form textarea::placeholder {
+    color: var(--muted);
+    opacity: .85;
+}
+
+.feedback-form input:focus,
+.feedback-form textarea:focus {
+    border-color: var(--purple-bright);
+    background: rgba(8, 7, 9, .92);
+    box-shadow: 0 0 0 3px rgba(169, 75, 192, .14);
+}
+
+.feedback-submit {
+    grid-column:  1;
+    text-align: center
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
 @media (max-width: 620px) {
     .hero-brand h1 {
         font-size: 18vw
@@ -1524,6 +1613,20 @@ dialog.lightbox button {
 }
 
 @media (max-width: 600px) {
+    .feedback-form {
+        grid-template-columns: 1fr;
+        margin-top: 16px;
+    }
+
+    .feedback-form textarea,
+    .feedback-form button {
+        grid-column: 1;
+    }
+
+    .feedback-form button {
+        width: 100%;
+    }
+
     .audio-inner {
         grid-template-columns: 1fr;
         gap: 12px;
@@ -1562,6 +1665,19 @@ dialog.lightbox button {
     .gallery-item {
         grid-row: span 1;
         grid-column: span 1;
+    }
+
+    .visually-hidden {
+        position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
     }
 
     dialog.lightbox {
