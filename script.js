@@ -1,16 +1,15 @@
-// Следит за появлением элементов с классом .reveal в видимой области страницы.
-const observer = new IntersectionObserver((entries) => entries.forEach(entry => {
-    if (entry.isIntersecting) {
-        // Запускает CSS-анимацию появления и перестаёт следить за уже показанным элементом.
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-    }
-}))
+function observeRevealElements() {
+    const observer = new IntersectionObserver((entries) => entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
+    }));
 
-// Регистрирует каждый элемент, который должен появляться при прокрутке.
-document.querySelectorAll('.reveal').forEach(el => {
-    observer.observe(el);
-});
+    document.querySelectorAll('.reveal').forEach(el => {
+        observer.observe(el);
+    });
+}
 
 
 // Неактивный пример старой анимации вступительной заставки.
@@ -435,69 +434,28 @@ document.querySelectorAll('.audio-player').forEach(player => {
 
 
 
-const feedbackForm = document.querySelector('.feedback-form');
-const feedbackStatus = feedbackForm.querySelector('.feedback-status');
-const submitButton = feedbackForm.querySelector('.feedback-submit');
-
-feedbackForm.addEventListener('submit', async event => {
-    event.preventDefault();
-
-    if (!feedbackForm.checkValidity()) {
-        feedbackForm.reportValidity();
-        return;
-    }
-
-    const formData = new FormData(feedbackForm);
-
-    submitButton.disabled = true;
-    feedbackStatus.textContent = 'Отправляем сообщение...';
-
-    try {
-        const response = await fetch('/', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded'
-            },
-            body: new URLSearchParams(formData).toString()
-        });
-
-        if (!response.ok) {
-            throw new Error('Ошибка отправки');
-        }
-
-        feedbackStatus.textContent = 'Сообщение успешно отправлено!';
-        feedbackForm.reset();
-
-    } catch (error) {
-        feedbackStatus.textContent = 'Не удалось отправить сообщение. Попробуй ещё раз.';
-
-    } finally {
-        submitButton.disabled = false;
-    }
-});
-
-
 document.addEventListener('DOMContentLoaded', () => {
     const ageConsent = document.querySelector('#age-consent');
-    if (!localStorage.getItem('ageConsent')) {
+    if (localStorage.getItem('ageConsent')) {
+        observeRevealElements();
+    } else {
+        ageConsent.addEventListener('close', () => {
+            if (ageConsent.returnValue === 'confirm') {
+                localStorage.setItem('ageConsent', 'true');
+                window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+                observeRevealElements();
+            }
+        }, { once: true });
         ageConsent.showModal();
     }
 
     ageConsent.addEventListener('submit', (e) => {
-    if (e.submitter.value === 'cancel') {
-        e.preventDefault();
+        if (e.submitter.value === 'cancel') {
+            e.preventDefault();
 
-        ageConsent.innerHTML = `
+            ageConsent.innerHTML = `
             <p>Извини, но доступ к сайту разрешён только взрослым.</p>
         `;
-    }
-
-    ageConsent.addEventListener('close', () => {
-    if (ageConsent.returnValue === 'confirm') {
-        localStorage.setItem('ageConsent', 'true');
-    }
+        }
     });
 });
-
-
-})

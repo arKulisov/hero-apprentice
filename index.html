@@ -327,7 +327,7 @@
       <h2>МУЗЫКА</h2>
       <div class="audio-inner">
         <img class="audio-background" src="./assets/images/dophamin.webp" alt="" aria-hidden="true">
-        <div class="audio-player">
+        <div class="audio-player reveal reveal-left">
           <button class="play-button" data-state="play" type="button"><img src="./assets/images/play icon.webp"
               alt=""></button>
           <div class="audio-panel">
@@ -343,7 +343,7 @@
           </div>
           <audio class="audio" src="./assets/audio/LeM - Prologue.mp3"></audio>
         </div>
-        <div class="audio-player">
+        <div class="audio-player reveal reveal-right">
           <button class="play-button" data-state="play" type="button"><img src="./assets/images/play icon.webp"
               alt=""></button>
           <div class="audio-panel">
@@ -359,7 +359,7 @@
           </div>
           <audio class="audio" src="./assets/audio/LeM - Persecution.ogg"></audio>
         </div>
-        <div class="audio-player">
+        <div class="audio-player reveal reveal-left">
           <button class="play-button" data-state="play" type="button"><img src="./assets/images/play icon.webp"
               alt=""></button>
           <div class="audio-panel">
@@ -375,7 +375,7 @@
           </div>
           <audio class="audio" src="./assets/audio/LeM - Thirst to action.ogg"></audio>
         </div>
-        <div class="audio-player">
+        <div class="audio-player reveal reveal-right">
           <button class="play-button" data-state="play" type="button"><img src="./assets/images/play icon.webp"
               alt=""></button>
           <div class="audio-panel">
@@ -391,7 +391,7 @@
           </div>
           <audio class="audio" src="./assets/audio/Chad Lemson - Nocturne №19.ogg"></audio>
         </div>
-        <div class="audio-player">
+        <div class="audio-player reveal reveal-left">
           <button class="play-button" data-state="play" type="button"><img src="./assets/images/play icon.webp"
               alt=""></button>
           <div class="audio-panel">
@@ -407,7 +407,7 @@
           </div>
           <audio class="audio" src="./assets/audio/BibaSenpai - Chopen nocturne №20.ogg"></audio>
         </div>
-        <div class="audio-player">
+        <div class="audio-player reveal reveal-right">
           <button class="play-button" data-state="play" type="button"><img src="./assets/images/play icon.webp"
               alt=""></button>
           <div class="audio-panel">
@@ -426,7 +426,7 @@
       </div>
     </section>
     <section id="demo" class="section-wide demo">
-      <div class="demo-inner section-narrow">
+      <div class="demo-inner section-narrow reveal reveal-bottom">
         <h2>ДЕМО</h2>
         <p>Привыкай. Это реальность в моем лице бьет тебя по лицу.</p>
         <a class="btn" href="#">Скоро</a>
@@ -456,19 +456,6 @@
           <img src="./assets/images/social/tt.webp" class="social-link-hover" alt="Twitter">
         </a>
       </div>
-      <form class="feedback-form" name="feedback" method="POST" data-netlify="true">
-        <input type="hidden" name="form-name" value="feedback">
-        <label for="name" class="visually-hidden">Имя</label>
-        <input id="name" type="text" name="name" placeholder="Имя" autocomplete="name" required>
-
-        <label for="email" class="visually-hidden">Почта</label>
-        <input id="email" type="email" name="email" placeholder="Почта" autocomplete="email" required>
-
-        <label for="message" class="visually-hidden">Сообщение</label>
-        <textarea id="message" name="message" placeholder="Сообщение" required></textarea>
-        <button type="submit" class="feedback-submit btn">Отправить</button>
-        <p class="feedback-status" aria-live="polite"></p>
-      </form>
     </section>
   </main>
 </body>
