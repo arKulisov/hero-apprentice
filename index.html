@@ -37,7 +37,9 @@
       <div class="heart-stage reveal reveal-bottom" id="heartStage">
         <div class="hero-brand">
           <img class="hero-heart" src="assets/images/hero-heart.webp" alt="">
-          <h1>УЧЕНИК ГЕРОЯ</h1>
+          <h1>
+            <a href="#hero" class="hero-logo">УЧЕНИК ГЕРОЯ</a>
+          </h1>
 
           <div class="hotspots-layer group-music">
             <svg class="leader-lines" viewBox="0 0 424 665" preserveAspectRatio="none" aria-hidden="true">
@@ -120,7 +122,6 @@
         <h2>ПЕРСОНАЖИ</h2>
         <!-- Сетка персонажей -->
         <div class="character-cards">
-
           <article class="character-card reveal reveal-bottom" data-id="ruslan">
             <figure class="portrait">
               <img class="character-portrait character-portrait-default" alt="">
@@ -290,6 +291,12 @@
     <section id="gallery" class="gallery section-wide">
       <h2>ГАЛЕРЕЯ</h2>
       <div class="gallery-grid">
+        <button class="gallery-item gallery-poster reveal reveal-bottom" type="button"><img src="./assets/images/gallery/poster_01.webp"
+            alt="Постер 1"></button>
+        <button class="gallery-item gallery-poster reveal reveal-bottom" type="button"><img src="./assets/images/gallery/poster_02.webp"
+            alt="Постер 2"></button>
+        <button class="gallery-item gallery-poster reveal reveal-bottom" type="button"><img src="./assets/images/gallery/poster_03.webp"
+            alt="Постер 3"></button>
         <button class="gallery-item reveal reveal-bottom" type="button"><img src="./assets/images/gallery/scene_01.webp"
             alt="Сцена 1"></button>
         <button class="gallery-item reveal reveal-bottom" type="button"><img src="./assets/images/gallery/scene_02.webp"
@@ -309,18 +316,17 @@
       </div>
       <dialog class="lightbox">
         <button class="lightbox-close" type="button">×</button>
-
-        <button class="lightbox-prev" type="button">←</button>
-
         <img class="lightbox-image" src="" alt="">
-
-        <button class="lightbox-next" type="button">→</button>
+        <div class="lightbox-controls">
+          <button class="lightbox-prev" type="button">←</button>
+          <button class="lightbox-next" type="button">→</button>
+        </div>
       </dialog>
     </section>
     <section id="audio" class="section-narrow audio">
       <h2>МУЗЫКА</h2>
       <div class="audio-inner">
-        <img class="audio-bg" src="./assets/images/audio-bg.webp" alt="" aria-hidden="true">
+        <img class="audio-background" src="./assets/images/dophamin.webp" alt="" aria-hidden="true">
         <div class="audio-player">
           <button class="play-button" data-state="play" type="button"><img src="./assets/images/play icon.webp"
               alt=""></button>

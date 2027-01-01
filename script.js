@@ -296,7 +296,7 @@ const gallery = document.querySelector('.gallery-grid');
 const lightbox = document.querySelector('.lightbox');
 const lightboxImage = document.querySelector('.lightbox-image');
 
-gallery.addEventListener('pointerdown', showLightbox);
+gallery.addEventListener('click', showLightbox);
 
 function showLightbox(e) {
     const openLB = e.target.closest('.gallery-item');
@@ -328,6 +328,9 @@ function closeLightbox(event) {
 }
 
 const images = [
+    './assets/images/gallery/poster_01.webp',
+    './assets/images/gallery/poster_02.webp',
+    './assets/images/gallery/poster_03.webp',
     './assets/images/gallery/scene_01.webp',
     './assets/images/gallery/scene_02.webp',
     './assets/images/gallery/scene_03.webp',
@@ -339,8 +342,8 @@ const images = [
 ];
 
 
-nextBtn.addEventListener('pointerdown', () => showImage((currentIndex + 1) % images.length));
-prevBtn.addEventListener('pointerdown', () => showImage((currentIndex - 1 + images.length) % images.length));
+nextBtn.addEventListener('click', () => showImage((currentIndex + 1) % images.length));
+prevBtn.addEventListener('click', () => showImage((currentIndex - 1 + images.length) % images.length));
 lightbox.addEventListener('click', closeLightbox);
 document.addEventListener('keydown', (event) => {
     if (!lightbox.open) return;
@@ -480,11 +483,21 @@ document.addEventListener('DOMContentLoaded', () => {
         ageConsent.showModal();
     }
 
+    ageConsent.addEventListener('submit', (e) => {
+    if (e.submitter.value === 'cancel') {
+        e.preventDefault();
+
+        ageConsent.innerHTML = `
+            <p>Извини, но доступ к сайту разрешён только взрослым.</p>
+        `;
+    }
+
     ageConsent.addEventListener('close', () => {
-        if (ageConsent.returnValue === 'confirm') {
-            localStorage.setItem('ageConsent', 'true');
-        } else {
-            ageConsent.innerHTML = '<p>Извини, но доступ к сайту разрешён только взрослым.</p>';
-        }
+    if (ageConsent.returnValue === 'confirm') {
+        localStorage.setItem('ageConsent', 'true');
+    }
     });
+});
+
+
 })
