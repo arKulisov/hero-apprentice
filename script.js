@@ -11,39 +11,16 @@ function observeRevealElements() {
     });
 }
 
-
-// Неактивный пример старой анимации вступительной заставки.
-// const curtains = document.querySelector('.intro-curtains');
-// const introTitle = document.querySelector('.intro-title p');
-// window.addEventListener('load', () => {
-//     setTimeout(() => {
-//         curtains.addEventListener('transitionend', () => {
-//             introTitle.classList.add('moved');
-//         }, { once: true });
-
-//         curtains.classList.add('open');
-//     }, 1500);
-// });
-
-
-// Общая область, в которой находятся hotspot-точки, подписи и SVG-линия.
 const layer = document.querySelector('.hotspots-layer');
-// SVG-элемент и единственный путь, геометрию которого строим динамически.
 const svg = layer.querySelector('.leader-lines');
 const path = svg.querySelector('.leader');
-// Идентификатор сейчас активной точки/подписи; нужен, чтобы не перезапускать ту же пару.
 let activeTarget = null;
-// Счётчик запусков: помогает отбрасывать устаревшие callbacks после быстрого переключения.
 let drawVersion = 0;
-// Ссылка на обработчик окончания текущей анимации, чтобы снять его при переключении цели.
 let pendingTransition = null;
 
-// Строит линию для пары .hotspot и .callout с одинаковым data-target.
 function drawLine(target) {
-    // Если эта пара уже активна, ничего не пересчитываем и не перезапускаем.
     if (activeTarget === target) return;
 
-    // Находит точку и подпись, связанные общим значением data-target.
     const dot = layer.querySelector(
         `.hotspot[data-target="${target}"]`
     );
@@ -52,39 +29,30 @@ function drawLine(target) {
         `.callout[data-target="${target}"]`
     );
 
-    // Без обоих элементов невозможно построить корректную линию.
     if (!dot || !label) return;
 
-    // Убирает обработчик завершения предыдущей анимации, если пользователь быстро
-    // переключился на другую точку.
     if (pendingTransition) {
         path.removeEventListener('transitionend', pendingTransition);
         pendingTransition = null;
     }
 
-    // Запоминает новую активную пару и номер этого запуска.
     activeTarget = target;
     const version = ++drawVersion;
 
-    // Скрывает предыдущую подпись; новая станет видимой после прорисовки линии.
     layer.querySelectorAll('.callout.is-visible').forEach(item => {
         item.classList.remove('is-visible');
     });
 
-    // Получает прямоугольники элементов в координатах окна браузера.
     const bounds = layer.getBoundingClientRect();
     const dotRect = dot.getBoundingClientRect();
     const labelRect = label.getBoundingClientRect();
 
-    // Находит центр hotspot и переводит координаты из окна в систему координат слоя.
     const x1 = dotRect.left + dotRect.width / 2 - bounds.left;
     const y1 = dotRect.top + dotRect.height / 2 - bounds.top;
 
-    // Так же находит центр подписи относительно слоя.
     const x2 = labelRect.left + labelRect.width / 2 - bounds.left;
     const y2 = labelRect.top + labelRect.height / 2 - bounds.top;
 
-    // Разница между центрами показывает направление от точки к подписи.
     const dx = x2 - x1;
     const dy = y2 - y1;
 

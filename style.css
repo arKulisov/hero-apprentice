@@ -1590,6 +1590,71 @@ dialog.lightbox .lightbox-controls button {
     gap: 12px;
 }
 
+.contacts {
+    flex-direction: column;
+    align-items: center;
+    padding-top: clamp(2.5rem, 5vw, 4.5rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    text-align: center;
+}
+
+.contacts h2 {
+    font-size: clamp(3rem, 7vw, 5.3rem);
+}
+
+.contacts-description {
+    max-width: 620px;
+    margin: 0;
+    color: var(--muted);
+    font: 15px/1.6 var(--sans);
+}
+
+.contacts-email {
+    color: var(--white);
+    border-bottom: 1px solid var(--purple-bright);
+    font: 16px/1.4 var(--sans);
+    transition: color .2s ease, border-color .2s ease;
+}
+
+.contacts-email:hover {
+    color: var(--purple-bright);
+    border-color: var(--white);
+}
+
+.feedback-social {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+}
+
+.feedback-social .social-link {
+    width: 54px;
+    height: 54px;
+}
+
+.site-footer {
+    width: 100%;
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font: 12px/1.4 var(--sans);
+    letter-spacing: .08em;
+}
+
+.footer-brand {
+    color: var(--white);
+}
+
+.footer-copyright,
+.footer-title {
+    opacity: .72;
+}
+
 .social-link {
     position: relative;
     display: inline-flex;
